@@ -8,7 +8,12 @@ aplicação completa entregue na Aula 20. O enunciado completo do case está em
 
 ## Identificação
 
-- Nome completo: José Romualdo da Costa
-- RA: 1234567890
+- Nome completo: Ariana Barbosa
+- RA: 926112800git --version
+
+git clone https://github.com/SEU-USUARIO/uninove-2026-2-clinica-vida.git
+cd uninove-2026-2-clinica-vida
+
+git log --oneline
 - Turma: quinta
-- O que espero aprender: publicar minha primeira aplicação web na internet.
+- O que espero aprender: publicar minha primeira aplicação web na internet
