@@ -8,17 +8,14 @@
     <p class="alerta-aviso">@TempData["Aviso"]</p>
 }
 
-<label for="especialidadeId">Especialidade</label>
-<select id="especialidadeId" asp-items="ViewBag.Especialidades"
-        onchange="location.href = '/Consultas/Agendar?especialidadeId=' + this.value;">
-    <option value="">Todas as especialidades</option>
-</select>
-
 <form asp-action="Agendar" method="post">
-    <input type="hidden" name="especialidadeId" value="@Context.Request.Query["especialidadeId"]" />
+    <label for="especialidadeId">Especialidade</label>
+    <select id="especialidadeId" name="EspecialidadeId" asp-items="ViewBag.Especialidades">
+        <option value="">Selecione a especialidade</option>
+    </select>
 
     <label for="medicoId">Médico</label>
-    <select id="medicoId" name="medicoId" asp-items="ViewBag.Medicos">
+    <select id="medicoId" name="MedicoId">
         <option value="">Selecione o médico</option>
     </select>
 
@@ -27,3 +24,7 @@
 
     <button type="submit">Continuar para data e horário</button>
 </form>
+
+@section Scripts {
+    <script src="~/js/agendamento-ajax.js" defer></script>
+}

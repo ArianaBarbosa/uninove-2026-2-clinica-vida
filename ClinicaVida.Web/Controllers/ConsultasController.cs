@@ -29,13 +29,7 @@ public class ConsultasController : Controller
             .OrderBy(e => e.Nome)
             .ToListAsync();
 
-        var medicos = await _context.Medicos
-            .Where(m => especialidadeId == null || m.EspecialidadeId == especialidadeId)
-            .OrderBy(m => m.Nome)
-            .ToListAsync();
-
         ViewBag.Especialidades = new SelectList(especialidades, "Id", "Nome", especialidadeId);
-        ViewBag.Medicos = new SelectList(medicos, "Id", "Nome");
         ViewBag.Unidades = new SelectList(Unidades, Request.Cookies[CookieUnidade]);
 
         return View();
@@ -77,6 +71,7 @@ public class ConsultasController : Controller
             return RedirectToAction(nameof(Agendar));
         }
 
+        ViewBag.MedicoId = medicoId.Value;
         await CarregarEtapa2(medicoId.Value);
 
         return View(new Consulta { Data = DateTime.Today });
@@ -130,6 +125,39 @@ public class ConsultasController : Controller
 
         TempData["Sucesso"] = "Consulta agendada com sucesso.";
         return RedirectToAction(nameof(Confirmacao), new { id = consulta.Id });
+    }
+
+    public async Task<JsonResult> MedicosPorEspecialidade(int especialidadeId)
+    {
+        var medicos = await _context.Medicos
+            .Where(m => m.EspecialidadeId == especialidadeId)
+            .OrderBy(m => m.Nome)
+            .Select(m => new { id = m.Id, nome = m.Nome, crm = m.Crm })
+            .ToListAsync();
+
+        return Json(medicos);
+    }
+
+    public async Task<JsonResult> HorariosDisponiveis(int medicoId, DateTime data)
+    {
+        var ocupados = await _context.Consultas
+            .Where(c => c.MedicoId == medicoId && c.Data == data.Date)
+            .Select(c => c.Horario)
+            .ToListAsync();
+
+        var livres = new List<string>();
+        var inicio = new TimeSpan(7, 0, 0);
+        var fim = new TimeSpan(19, 0, 0);
+
+        for (var horario = inicio; horario < fim; horario += TimeSpan.FromMinutes(30))
+        {
+            if (!ocupados.Contains(horario))
+            {
+                livres.Add(horario.ToString(@"hh\:mm"));
+            }
+        }
+
+        return Json(livres);
     }
 
     public async Task<IActionResult> Confirmacao(int id)

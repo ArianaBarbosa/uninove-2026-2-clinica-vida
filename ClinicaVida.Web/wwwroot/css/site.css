@@ -48,3 +48,24 @@ body {
   padding: 10px 16px;
   border-radius: 0 6px 6px 0;
 }
+
+.grade-horarios { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+
+.grade-horarios .horario {
+  background: #EAF5F1;
+  border: 1.5px solid #2E9E7E;
+  color: #0B6E75;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.grade-horarios .horario.selecionado {
+  background: #0B6E75;
+  border-color: #0B6E75;
+  color: #FFFFFF;
+}
+
+.carregando { color: #1F2A30; font-style: italic; }
+.vazio  { background: #FFF8E4; border-left: 4px solid #D9B441; padding: 10px 16px; }
+.erro   { background: #FDECE8; border-left: 4px solid #E4572E; padding: 10px 16px; }

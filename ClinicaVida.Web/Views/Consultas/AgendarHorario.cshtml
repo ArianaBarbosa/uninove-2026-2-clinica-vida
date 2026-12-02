@@ -6,6 +6,7 @@
 
 <form asp-action="AgendarHorario" method="post">
     <div asp-validation-summary="ModelOnly" class="erro-resumo"></div>
+    <input type="hidden" id="medicoId" value="@ViewBag.MedicoId" />
 
     <label asp-for="PacienteId"></label>
     <select asp-for="PacienteId" asp-items="ViewBag.Pacientes">
@@ -14,11 +15,12 @@
     <span asp-validation-for="PacienteId" class="erro-campo"></span>
 
     <label asp-for="Data"></label>
-    <input asp-for="Data" />
+    <input type="date" id="data" name="Data" />
     <span asp-validation-for="Data" class="erro-campo"></span>
 
     <label asp-for="Horario"></label>
-    <input asp-for="Horario" />
+    <div id="horarios" class="grade-horarios"></div>
+    <input type="hidden" id="horarioEscolhido" name="Horario" />
     <span asp-validation-for="Horario" class="erro-campo"></span>
 
     <label asp-for="Observacoes"></label>
@@ -31,4 +33,5 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/agendamento-ajax.js" defer></script>
 }
