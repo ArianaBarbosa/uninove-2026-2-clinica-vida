@@ -1,0 +1,36 @@
+@model ClinicaVida.Web.Models.Paciente
+@{
+    ViewData["Title"] = "Histórico de consultas";
+}
+
+<h1>Histórico de consultas</h1>
+<h2>@Model.Nome</h2>
+<dl>
+    <dt>CPF</dt><dd>@Model.Cpf</dd>
+    <dt>Nascimento</dt><dd>@Model.DataNascimento.ToString("dd/MM/yyyy")</dd>
+</dl>
+
+<table>
+    <thead>
+        <tr><th>Data</th><th>Horário</th><th>Médico</th></tr>
+    </thead>
+    <tbody>
+    @if (!Model.Consultas.Any())
+    {
+        <tr><td colspan="3">Não há consultas registradas para este paciente.</td></tr>
+    }
+    else
+    {
+        @foreach (var consulta in Model.Consultas)
+        {
+            <tr>
+                <td>@consulta.Data.ToString("dd/MM/yyyy")</td>
+                <td>@consulta.Horario.ToString(@"hh\:mm")</td>
+                <td>@consulta.Medico?.Nome</td>
+            </tr>
+        }
+    }
+    </tbody>
+</table>
+
+<a asp-action="Details" asp-route-id="@Model.Id">Voltar para a ficha</a>

@@ -23,4 +23,6 @@ public class Paciente
 
     [EmailAddress, StringLength(120)]
     public string? Email { get; set; }
+
+    public ICollection<Consulta> Consultas { get; set; } = new List<Consulta>();
 }

@@ -5,6 +5,15 @@
 
 <h2>Corpo clínico da Clínica Vida+</h2>
 
+@if (TempData["Erro"] is string erro)
+{
+    <div class="alert alert-danger" role="alert">@erro</div>
+}
+@if (TempData["Sucesso"] is string sucesso)
+{
+    <div class="alert alert-success" role="alert">@sucesso</div>
+}
+
 <form method="get">
     <label for="especialidadeId">Especialidade</label>
     <select id="especialidadeId" name="especialidadeId">
@@ -23,7 +32,11 @@
 @foreach (var medico in Model)
 {
     <li>
-        <a href="/Medicos/Details/@medico.Id">@medico.Nome</a>, CRM @medico.Crm
+        <a asp-action="Details" asp-route-id="@medico.Id">@medico.Nome</a>, CRM @medico.Crm
+        @if (User.IsInRole("Recepcao"))
+        {
+            <span> — </span><a asp-action="Delete" asp-route-id="@medico.Id">Excluir</a>
+        }
     </li>
 }
 </ul>

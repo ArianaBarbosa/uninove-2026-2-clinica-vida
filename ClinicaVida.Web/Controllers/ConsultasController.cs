@@ -1,5 +1,6 @@
 using ClinicaVida.Web.Data;
 using ClinicaVida.Web.Models;
+using ClinicaVida.Web.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -26,7 +27,36 @@ public class ConsultasController : Controller
     }
 
     [HttpGet]
-    public IActionResult Index() => RedirectToAction(nameof(Agendar));
+    public async Task<IActionResult> Index(DateTime? data)
+    {
+        var dia = (data ?? DateTime.Today).Date;
+        var agenda = await _context.Consultas
+            .Include(c => c.Paciente)
+            .Include(c => c.Medico)
+                .ThenInclude(m => m!.Especialidade)
+            .Where(c => c.Data == dia)
+            .OrderBy(c => c.Horario)
+            .AsNoTracking()
+            .ToListAsync();
+
+        ViewData["Data"] = dia;
+        return View(agenda);
+    }
+
+    public async Task<IActionResult> Relatorio()
+    {
+        var relatorio = await _context.Consultas
+            .GroupBy(c => c.Medico!.Especialidade!.Nome)
+            .Select(g => new RelatorioItemViewModel
+            {
+                Especialidade = g.Key,
+                Total = g.Count()
+            })
+            .OrderByDescending(item => item.Total)
+            .ToListAsync();
+
+        return View(relatorio);
+    }
 
     [AllowAnonymous]
     public IActionResult Solicitar() => View();

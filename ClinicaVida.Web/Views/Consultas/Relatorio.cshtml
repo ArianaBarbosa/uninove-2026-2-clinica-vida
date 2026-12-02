@@ -1,0 +1,27 @@
+@model IEnumerable<ClinicaVida.Web.Models.ViewModels.RelatorioItemViewModel>
+@{
+    ViewData["Title"] = "Relatório por especialidade";
+}
+
+<h1>Consultas por especialidade</h1>
+
+<table>
+    <thead>
+        <tr><th>Especialidade</th><th>Total de consultas</th></tr>
+    </thead>
+    <tbody>
+    @if (!Model.Any())
+    {
+        <tr><td colspan="2">Não há consultas registradas.</td></tr>
+    }
+    else
+    {
+        @foreach (var item in Model)
+        {
+            <tr><td>@item.Especialidade</td><td>@item.Total</td></tr>
+        }
+    }
+    </tbody>
+</table>
+
+<a asp-action="Index">Voltar para a agenda</a>

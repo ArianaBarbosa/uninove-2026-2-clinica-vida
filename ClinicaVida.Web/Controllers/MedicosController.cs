@@ -1,32 +1,80 @@
-using Microsoft.AspNetCore.Mvc;
+using ClinicaVida.Web.Data;
 using ClinicaVida.Web.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace ClinicaVida.Web.Controllers;
 
 public class MedicosController : Controller
 {
-    public IActionResult Index(int? especialidadeId)
+    private readonly ClinicaContext _context;
+
+    public MedicosController(ClinicaContext context)
     {
-        var medicos = ClinicaEmMemoria.Medicos.AsEnumerable();
-
-        if (especialidadeId is not null)
-        {
-            medicos = medicos.Where(medico => medico.EspecialidadeId == especialidadeId);
-        }
-
-        ViewBag.Especialidades = ClinicaEmMemoria.Especialidades;
-
-        return View(medicos.OrderBy(medico => medico.Nome).ToList());
+        _context = context;
     }
 
-    public IActionResult Details(int id)
+    public async Task<IActionResult> Index(int? especialidadeId)
     {
-        var medico = ClinicaEmMemoria.Medicos.FirstOrDefault(item => item.Id == id);
+        var query = _context.Medicos.AsNoTracking();
+        if (especialidadeId is not null)
+        {
+            query = query.Where(medico => medico.EspecialidadeId == especialidadeId);
+        }
+
+        ViewBag.Especialidades = await _context.Especialidades
+            .AsNoTracking()
+            .OrderBy(especialidade => especialidade.Nome)
+            .ToListAsync();
+
+        return View(await query.OrderBy(medico => medico.Nome).ToListAsync());
+    }
+
+    public async Task<IActionResult> Details(int id)
+    {
+        var medico = await _context.Medicos
+            .Include(m => m.Especialidade)
+            .AsNoTracking()
+            .FirstOrDefaultAsync(m => m.Id == id);
+
+        if (medico is null) return NotFound();
+        return View(medico);
+    }
+
+    [Authorize(Roles = "Recepcao")]
+    public async Task<IActionResult> Delete(int? id)
+    {
+        if (id is null) return NotFound();
+
+        var medico = await _context.Medicos
+            .Include(m => m.Especialidade)
+            .AsNoTracking()
+            .FirstOrDefaultAsync(m => m.Id == id);
+
+        if (medico is null) return NotFound();
+        return View(medico);
+    }
+
+    [HttpPost, ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Recepcao")]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        var medico = await _context.Medicos.FindAsync(id);
         if (medico is null) return NotFound();
 
-        medico.Especialidade = ClinicaEmMemoria.Especialidades
-            .FirstOrDefault(especialidade => especialidade.Id == medico.EspecialidadeId);
+        _context.Medicos.Remove(medico);
+        try
+        {
+            await _context.SaveChangesAsync();
+            TempData["Sucesso"] = "Médico excluído.";
+        }
+        catch (DbUpdateException)
+        {
+            TempData["Erro"] = "Não é possível excluir um médico que já tem consultas.";
+        }
 
-        return View(medico);
+        return RedirectToAction(nameof(Index));
     }
 }

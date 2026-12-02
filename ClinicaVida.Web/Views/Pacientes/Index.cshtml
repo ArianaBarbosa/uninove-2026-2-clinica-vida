@@ -7,6 +7,10 @@
 {
     <p class="alerta-sucesso">@TempData["Sucesso"]</p>
 }
+@if (TempData["Erro"] is string erro)
+{
+    <p class="alert alert-danger" role="alert">@erro</p>
+}
 
 <a asp-action="Create">Novo paciente</a>
 

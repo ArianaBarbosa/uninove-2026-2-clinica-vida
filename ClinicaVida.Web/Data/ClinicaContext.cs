@@ -18,6 +18,30 @@ public class ClinicaContext : IdentityDbContext<IdentityUser>
     {
         base.OnModelCreating(builder);
 
+        builder.Entity<Medico>()
+            .HasOne(m => m.Especialidade)
+            .WithMany(e => e.Medicos)
+            .HasForeignKey(m => m.EspecialidadeId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<Consulta>()
+            .HasOne(c => c.Medico)
+            .WithMany(m => m.Consultas)
+            .HasForeignKey(c => c.MedicoId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<Consulta>()
+            .HasOne(c => c.Paciente)
+            .WithMany(p => p.Consultas)
+            .HasForeignKey(c => c.PacienteId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<Medico>().HasIndex(m => m.Crm).IsUnique();
+        builder.Entity<Paciente>().HasIndex(p => p.Cpf).IsUnique();
+        builder.Entity<Consulta>()
+            .HasIndex(c => new { c.MedicoId, c.Data, c.Horario })
+            .IsUnique();
+
         builder.Entity<Especialidade>().HasData(
             new Especialidade { Id = 1, Nome = "Clínica Geral", Descricao = "Rotina e encaminhamentos" },
             new Especialidade { Id = 2, Nome = "Cardiologia", Descricao = "Coração e circulação" },

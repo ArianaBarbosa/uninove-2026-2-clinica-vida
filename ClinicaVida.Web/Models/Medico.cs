@@ -14,4 +14,6 @@ public class Medico
 
     public int EspecialidadeId { get; set; }
     public Especialidade? Especialidade { get; set; }
+
+    public ICollection<Consulta> Consultas { get; set; } = new List<Consulta>();
 }

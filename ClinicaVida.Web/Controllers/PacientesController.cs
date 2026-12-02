@@ -37,6 +37,21 @@ public class PacientesController : Controller
         return View(paciente);
     }
 
+    public async Task<IActionResult> Historico(int? id)
+    {
+        if (id == null) return NotFound();
+
+        var paciente = await _context.Pacientes
+            .Include(p => p.Consultas.OrderByDescending(c => c.Data))
+                .ThenInclude(c => c.Medico)
+            .AsNoTracking()
+            .FirstOrDefaultAsync(p => p.Id == id);
+
+        if (paciente == null) return NotFound();
+
+        return View(paciente);
+    }
+
     public IActionResult Create() => View();
 
     [HttpPost]
@@ -93,11 +108,19 @@ public class PacientesController : Controller
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
         var paciente = await _context.Pacientes.FindAsync(id);
-        if (paciente != null) _context.Pacientes.Remove(paciente);
+        if (paciente == null) return NotFound();
 
-        await _context.SaveChangesAsync();
+        _context.Pacientes.Remove(paciente);
+        try
+        {
+            await _context.SaveChangesAsync();
+            TempData["Sucesso"] = "Paciente excluído.";
+        }
+        catch (DbUpdateException)
+        {
+            TempData["Erro"] = "Não é possível excluir um paciente que já tem consultas.";
+        }
 
-        TempData["Sucesso"] = "Paciente excluído.";
         return RedirectToAction(nameof(Index));
     }
 }

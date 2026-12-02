@@ -1,0 +1,18 @@
+@model Medico
+@{
+    ViewData["Title"] = "Excluir médico";
+}
+
+<h1>Excluir médico</h1>
+<p>Confirme a exclusão do cadastro abaixo. Médicos com consultas não podem ser excluídos para preservar o histórico.</p>
+<dl>
+    <dt>Nome</dt><dd>@Model.Nome</dd>
+    <dt>CRM</dt><dd>@Model.Crm</dd>
+    <dt>Especialidade</dt><dd>@Model.Especialidade?.Nome</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Confirmar exclusão</button>
+    <a asp-action="Index">Cancelar</a>
+</form>

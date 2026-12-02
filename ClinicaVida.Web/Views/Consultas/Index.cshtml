@@ -1,0 +1,44 @@
+@model IEnumerable<ClinicaVida.Web.Models.Consulta>
+@{
+    ViewData["Title"] = "Agenda de consultas";
+    var dia = (DateTime)ViewData["Data"]!;
+}
+
+<h1>Agenda de consultas</h1>
+
+<form method="get" asp-action="Index">
+    <label for="data">Data</label>
+    <input id="data" name="data" type="date" value="@dia.ToString("yyyy-MM-dd")" />
+    <button type="submit">Consultar</button>
+</form>
+
+<p><a asp-action="Relatorio">Relatório por especialidade</a></p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Horário</th>
+            <th>Paciente</th>
+            <th>Médico</th>
+            <th>Especialidade</th>
+        </tr>
+    </thead>
+    <tbody>
+    @if (!Model.Any())
+    {
+        <tr><td colspan="4">Nenhuma consulta para esta data.</td></tr>
+    }
+    else
+    {
+        @foreach (var consulta in Model)
+        {
+            <tr>
+                <td>@consulta.Horario.ToString(@"hh\:mm")</td>
+                <td>@consulta.Paciente?.Nome</td>
+                <td>@consulta.Medico?.Nome</td>
+                <td>@consulta.Medico?.Especialidade?.Nome</td>
+            </tr>
+        }
+    }
+    </tbody>
+</table>

@@ -12,4 +12,6 @@ public class Especialidade
 
     [StringLength(200)]
     public string? Descricao { get; set; }
+
+    public ICollection<Medico> Medicos { get; set; } = new List<Medico>();
 }
