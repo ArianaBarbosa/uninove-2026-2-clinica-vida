@@ -34,6 +34,19 @@ builder.Services.ConfigureApplicationCookie(opcoes =>
     opcoes.LoginPath = "/Conta/Login";
     opcoes.AccessDeniedPath = "/Conta/AcessoNegado";
     opcoes.ExpireTimeSpan = TimeSpan.FromHours(2);
+    opcoes.Events.OnRedirectToLogin = contexto =>
+    {
+        if (contexto.Request.Path.StartsWithSegments("/api"))
+        {
+            contexto.Response.StatusCode = StatusCodes.Status401Unauthorized;
+        }
+        else
+        {
+            contexto.Response.Redirect(contexto.RedirectUri);
+        }
+
+        return Task.CompletedTask;
+    };
 });
 
 var app = builder.Build();
@@ -56,6 +69,8 @@ app.UseAuthorization();
 app.UseSession();
 
 app.MapStaticAssets();
+
+app.MapControllers();
 
 app.MapControllerRoute(
     name: "default",

@@ -1,0 +1,58 @@
+@host = https://localhost:7298
+@cookie = .AspNetCore.Identity.Application=COLE_AQUI_O_VALOR_DO_SEU_COOKIE
+
+### 1. agenda inteira
+GET {{host}}/api/consultas
+Accept: application/json
+Cookie: {{cookie}}
+
+### 2. agenda de um dia e de um médico
+GET {{host}}/api/consultas?data=2026-12-09&medicoId=3
+Cookie: {{cookie}}
+
+### 3. consulta específica
+GET {{host}}/api/consultas/1
+Cookie: {{cookie}}
+
+### 4. id que não existe: 404
+GET {{host}}/api/consultas/9999
+Cookie: {{cookie}}
+
+### 5. agendar: 201 e cabeçalho Location
+POST {{host}}/api/consultas
+Content-Type: application/json
+Cookie: {{cookie}}
+
+{
+  "pacienteId": 1,
+  "medicoId": 3,
+  "data": "2026-12-09T00:00:00",
+  "horario": "14:30",
+  "observacoes": "Retorno solicitado pelo laboratório parceiro"
+}
+
+### 6. corpo inválido: 400
+POST {{host}}/api/consultas
+Content-Type: application/json
+Cookie: {{cookie}}
+
+{ "pacienteId": 1, "horario": "14:30" }
+
+### 7. remarcar: 204
+PUT {{host}}/api/consultas/1
+Content-Type: application/json
+Cookie: {{cookie}}
+
+{
+  "pacienteId": 1,
+  "medicoId": 3,
+  "data": "2026-12-10T00:00:00",
+  "horario": "09:00"
+}
+
+### 8. cancelar: 204
+DELETE {{host}}/api/consultas/1
+Cookie: {{cookie}}
+
+### 9. sem cookie: 401
+GET {{host}}/api/consultas
