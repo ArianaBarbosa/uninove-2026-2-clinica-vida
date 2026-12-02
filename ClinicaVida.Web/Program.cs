@@ -1,7 +1,16 @@
+using ClinicaVida.Web.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+var conexao = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Connection string DefaultConnection não configurada.");
+
+builder.Services.AddDbContext<ClinicaContext>(opcoes =>
+    opcoes.UseMySql(conexao, ServerVersion.AutoDetect(conexao)));
 
 var app = builder.Build();
 

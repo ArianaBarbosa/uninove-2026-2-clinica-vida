@@ -1,8 +1,15 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace ClinicaVida.Web.Models;
 
 public class Especialidade
 {
     public int Id { get; set; }
+
+    [Required(ErrorMessage = "Informe o nome da especialidade.")]
+    [StringLength(80)]
     public string Nome { get; set; } = string.Empty;
-    public string Descricao { get; set; } = string.Empty;
+
+    [StringLength(200)]
+    public string? Descricao { get; set; }
 }
