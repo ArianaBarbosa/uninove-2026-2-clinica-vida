@@ -1,0 +1,26 @@
+@model ClinicaVida.Web.Models.LoginViewModel
+@{ ViewData["Title"] = "Entrar"; }
+
+<h1>Entrar</h1>
+
+<form asp-action="Login" method="post">
+    <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+    <div asp-validation-summary="ModelOnly" class="erro-resumo"></div>
+
+    <label asp-for="Email"></label>
+    <input asp-for="Email" />
+    <span asp-validation-for="Email" class="erro-campo"></span>
+
+    <label asp-for="Senha"></label>
+    <input asp-for="Senha" />
+    <span asp-validation-for="Senha" class="erro-campo"></span>
+
+    <label><input asp-for="Lembrar" type="checkbox" /> Continuar conectado</label>
+
+    <button type="submit">Entrar</button>
+    <a asp-action="Registrar">Criar uma conta</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

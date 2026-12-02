@@ -3,8 +3,11 @@ using ClinicaVida.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ClinicaVida.Web.Controllers;
+
+[Authorize(Roles = "Recepcao")]
 
 public class ConsultasController : Controller
 {
@@ -21,6 +24,12 @@ public class ConsultasController : Controller
     {
         _context = context;
     }
+
+    [HttpGet]
+    public IActionResult Index() => RedirectToAction(nameof(Agendar));
+
+    [AllowAnonymous]
+    public IActionResult Solicitar() => View();
 
     [HttpGet]
     public async Task<IActionResult> Agendar(int? especialidadeId)

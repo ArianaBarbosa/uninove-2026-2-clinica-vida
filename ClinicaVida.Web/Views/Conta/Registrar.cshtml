@@ -1,0 +1,27 @@
+@model ClinicaVida.Web.Models.RegistroViewModel
+@{ ViewData["Title"] = "Criar uma conta"; }
+
+<h1>Criar uma conta</h1>
+
+<form asp-action="Registrar" method="post">
+    <div asp-validation-summary="ModelOnly" class="erro-resumo"></div>
+
+    <label asp-for="Email"></label>
+    <input asp-for="Email" />
+    <span asp-validation-for="Email" class="erro-campo"></span>
+
+    <label asp-for="Senha"></label>
+    <input asp-for="Senha" />
+    <span asp-validation-for="Senha" class="erro-campo"></span>
+
+    <label asp-for="Confirmacao"></label>
+    <input asp-for="Confirmacao" />
+    <span asp-validation-for="Confirmacao" class="erro-campo"></span>
+
+    <button type="submit">Criar conta</button>
+    <a asp-action="Login">Já tenho uma conta</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
