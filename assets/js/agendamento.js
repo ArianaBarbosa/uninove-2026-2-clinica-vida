@@ -64,7 +64,7 @@ if (form) {
       return;
     }
 
-    resumo.textContent = `${nome.value} agendou ${especialidade.value} em ${data.value} às ${horario.value}.`;
+    resumo.textContent = `${nome.value} agendou ${especialidade.options[especialidade.selectedIndex].text} em ${data.value} às ${horario.value}.`;
     resumo.classList.remove('oculto');
   });
 }
