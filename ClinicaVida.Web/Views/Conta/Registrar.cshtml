@@ -3,24 +3,24 @@
 
 <h1>Criar uma conta</h1>
 
-<form asp-action="Registrar" method="post">
-    <div asp-validation-summary="ModelOnly" class="erro-resumo"></div>
+<form asp-action="Registrar" method="post" class="card shadow-sm"><div class="card-body">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-    <label asp-for="Email"></label>
-    <input asp-for="Email" />
-    <span asp-validation-for="Email" class="erro-campo"></span>
+    <div class="mb-3"><label asp-for="Email" class="form-label"></label>
+    <input asp-for="Email" class="form-control" />
+    <span asp-validation-for="Email"></span></div>
 
-    <label asp-for="Senha"></label>
-    <input asp-for="Senha" />
-    <span asp-validation-for="Senha" class="erro-campo"></span>
+    <div class="mb-3"><label asp-for="Senha" class="form-label"></label>
+    <input asp-for="Senha" class="form-control" />
+    <span asp-validation-for="Senha"></span></div>
 
-    <label asp-for="Confirmacao"></label>
-    <input asp-for="Confirmacao" />
-    <span asp-validation-for="Confirmacao" class="erro-campo"></span>
+    <div class="mb-3"><label asp-for="Confirmacao" class="form-label"></label>
+    <input asp-for="Confirmacao" class="form-control" />
+    <span asp-validation-for="Confirmacao"></span></div>
 
-    <button type="submit">Criar conta</button>
-    <a asp-action="Login">Já tenho uma conta</a>
-</form>
+    <div class="d-flex flex-wrap gap-2"><button type="submit" class="btn btn-primary">Criar conta</button>
+    <a class="btn btn-outline-secondary" asp-action="Login">Já tenho uma conta</a></div>
+</div></form>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

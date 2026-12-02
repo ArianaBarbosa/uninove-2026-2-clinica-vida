@@ -1,15 +1,18 @@
 @model ClinicaVida.Web.Models.Paciente
 @{ ViewData["Title"] = "Excluir paciente"; }
 
-<h1>Excluir paciente</h1>
-<p>Esta ação não pode ser desfeita.</p>
-<dl>
-    <dt>Nome</dt><dd>@Model.Nome</dd>
-    <dt>CPF</dt><dd>@Model.Cpf</dd>
-</dl>
-
-<form asp-action="Delete" method="post">
+<h1 class="mb-3">Excluir paciente</h1>
+<div class="alert alert-warning" role="alert">Esta ação não pode ser desfeita.</div>
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Nome</dt><dd class="col-sm-9">@Model.Nome</dd>
+            <dt class="col-sm-3">CPF</dt><dd class="col-sm-9">@Model.Cpf</dd>
+        </dl>
+    </div>
+</div>
+<form asp-action="Delete" method="post" class="d-flex gap-2 flex-wrap">
     <input type="hidden" asp-for="Id" />
-    <button type="submit">Confirmar exclusão</button>
-    <a asp-action="Index">Cancelar</a>
+    <button type="submit" class="btn btn-danger">Confirmar exclusão</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
 </form>

@@ -3,23 +3,24 @@
 
 <h1>Entrar</h1>
 
-<form asp-action="Login" method="post">
+<form asp-action="Login" method="post" class="card shadow-sm"><div class="card-body">
     <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
-    <div asp-validation-summary="ModelOnly" class="erro-resumo"></div>
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-    <label asp-for="Email"></label>
-    <input asp-for="Email" />
-    <span asp-validation-for="Email" class="erro-campo"></span>
+    <div class="mb-3"><label asp-for="Email" class="form-label"></label>
+    <input asp-for="Email" class="form-control" />
+    <span asp-validation-for="Email"></span></div>
 
-    <label asp-for="Senha"></label>
-    <input asp-for="Senha" />
-    <span asp-validation-for="Senha" class="erro-campo"></span>
+    <div class="mb-3"><label asp-for="Senha" class="form-label"></label>
+    <input asp-for="Senha" class="form-control" />
+    <span asp-validation-for="Senha"></span></div>
 
-    <label><input asp-for="Lembrar" type="checkbox" /> Continuar conectado</label>
+    <div class="form-check mb-3"><input asp-for="Lembrar" type="checkbox" class="form-check-input" />
+    <label asp-for="Lembrar" class="form-check-label">Continuar conectado</label></div>
 
-    <button type="submit">Entrar</button>
-    <a asp-action="Registrar">Criar uma conta</a>
-</form>
+    <div class="d-flex flex-wrap gap-2"><button type="submit" class="btn btn-primary">Entrar</button>
+    <a class="btn btn-outline-secondary" asp-action="Registrar">Criar uma conta</a></div>
+</div></form>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

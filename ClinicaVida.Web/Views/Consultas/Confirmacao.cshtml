@@ -1,16 +1,11 @@
 @model ClinicaVida.Web.Models.Consulta
 @{ ViewData["Title"] = "Consulta confirmada"; }
 
-@if (TempData["Sucesso"] != null)
-{
-    <p class="alerta-sucesso">@TempData["Sucesso"]</p>
-}
-
-<h1>Consulta confirmada</h1>
-<dl>
-    <dt>Paciente</dt><dd>@ViewBag.PacienteNome</dd>
-    <dt>Médico</dt><dd>@ViewBag.MedicoNome</dd>
-    <dt>Data</dt><dd>@Model.Data.ToString("dd/MM/yyyy")</dd>
-    <dt>Horário</dt><dd>@Model.Horario.ToString(@"hh\:mm")</dd>
+<h1 class="mb-3">Consulta confirmada</h1>
+<dl class="row">
+    <dt class="col-sm-3">Paciente</dt><dd class="col-sm-9">@ViewBag.PacienteNome</dd>
+    <dt class="col-sm-3">Médico</dt><dd class="col-sm-9">@ViewBag.MedicoNome</dd>
+    <dt class="col-sm-3">Data</dt><dd class="col-sm-9">@Model.Data.ToString("dd/MM/yyyy")</dd>
+    <dt class="col-sm-3">Horário</dt><dd class="col-sm-9">@Model.Horario.ToString(@"hh\:mm")</dd>
 </dl>
-<a asp-action="Agendar">Agendar outra consulta</a>
+<a class="btn btn-primary" asp-action="Agendar">Agendar outra consulta</a>

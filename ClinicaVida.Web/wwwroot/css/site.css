@@ -1,71 +1,114 @@
 html {
   font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
   position: relative;
   min-height: 100%;
 }
 
-body {
-  margin-bottom: 60px;
+@media (min-width: 768px) {
+  html { font-size: 16px; }
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+:root {
+  --vida-primaria: #0B6E75;
+  --vida-secundaria: #2E9E7E;
+  --vida-destaque: #E4572E;
+  --vida-fundo: #F4F7F6;
+  --vida-texto: #1F2A30;
+  --vida-borda: #D6E2E0;
+
+  --bs-body-bg: #F4F7F6;
+  --bs-body-color: #1F2A30;
+  --bs-border-color: #D6E2E0;
+  --bs-primary-rgb: 11, 110, 117;
+}
+
+body {
+  margin-bottom: 0;
+  background-color: var(--vida-fundo);
+  color: var(--vida-texto);
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem #fff, 0 0 0 0.25rem var(--vida-primaria);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--vida-primaria);
+  --bs-btn-border-color: var(--vida-primaria);
+  --bs-btn-hover-bg: #095A60;
+  --bs-btn-hover-border-color: #095A60;
+  --bs-btn-active-bg: #074A50;
+  --bs-btn-active-border-color: #074A50;
+}
+
+.btn-danger {
+  --bs-btn-bg: var(--vida-destaque);
+  --bs-btn-border-color: var(--vida-destaque);
+}
+
+.navbar-vida { background-color: var(--vida-primaria); }
+
+.footer-vida {
+  background-color: #fff;
+  border-top: 3px solid var(--vida-secundaria);
+  font-size: 0.9rem;
+}
+
+.card { border-color: var(--vida-borda); }
+.input-validation-error { border-color: var(--vida-destaque); }
+.field-validation-error {
+  color: var(--vida-destaque);
+  font-size: 0.875rem;
+  display: block;
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* Classes legadas da validação e dos estados de horário da Aula 14. */
 .erro-campo {
-    color: #E4572E;
-    font-size: 0.9rem;
-    display: block;
+  color: var(--vida-destaque);
+  font-size: 0.9rem;
+  display: block;
 }
-
 .erro-resumo {
-    color: #E4572E;
-    border-left: 4px solid #E4572E;
-    padding-left: 12px;
+  color: var(--vida-destaque);
+  border-left: 4px solid var(--vida-destaque);
+  padding-left: 12px;
 }
-
 .alerta-sucesso {
   background: #EAF5F1;
-  border-left: 4px solid #2E9E7E;
-  color: #0B6E75;
+  border-left: 4px solid var(--vida-secundaria);
+  color: var(--vida-primaria);
   padding: 10px 16px;
   border-radius: 0 6px 6px 0;
 }
-
 .grade-horarios { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
-
 .grade-horarios .horario {
   background: #EAF5F1;
-  border: 1.5px solid #2E9E7E;
-  color: #0B6E75;
+  border: 1.5px solid var(--vida-secundaria);
+  color: var(--vida-primaria);
   border-radius: 6px;
   padding: 8px 16px;
   cursor: pointer;
 }
-
 .grade-horarios .horario.selecionado {
-  background: #0B6E75;
-  border-color: #0B6E75;
-  color: #FFFFFF;
+  background: var(--vida-primaria);
+  border-color: var(--vida-primaria);
+  color: #fff;
 }
-
-.carregando { color: #1F2A30; font-style: italic; }
-.vazio  { background: #FFF8E4; border-left: 4px solid #D9B441; padding: 10px 16px; }
-.erro   { background: #FDECE8; border-left: 4px solid #E4572E; padding: 10px 16px; }
+.carregando { color: var(--vida-texto); font-style: italic; }
+.vazio { background: #FFF8E4; border-left: 4px solid #D9B441; padding: 10px 16px; }
+.erro { background: #FDECE8; border-left: 4px solid var(--vida-destaque); padding: 10px 16px; }

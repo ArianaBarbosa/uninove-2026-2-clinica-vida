@@ -5,30 +5,35 @@
 <p>Etapa 2 de 2, com <strong>@ViewBag.MedicoNome</strong>.</p>
 
 <form asp-action="AgendarHorario" method="post">
-    <div asp-validation-summary="ModelOnly" class="erro-resumo"></div>
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="row g-3">
     <input type="hidden" id="medicoId" value="@ViewBag.MedicoId" />
 
-    <label asp-for="PacienteId"></label>
-    <select asp-for="PacienteId" asp-items="ViewBag.Pacientes">
+    <div class="col-12 col-md-6">
+    <label asp-for="PacienteId" class="form-label"></label>
+    <select asp-for="PacienteId" asp-items="ViewBag.Pacientes" class="form-select">
         <option value="">Selecione o paciente</option>
     </select>
-    <span asp-validation-for="PacienteId" class="erro-campo"></span>
-
-    <label asp-for="Data"></label>
-    <input type="date" id="data" name="Data" />
-    <span asp-validation-for="Data" class="erro-campo"></span>
-
-    <label asp-for="Horario"></label>
+    <span asp-validation-for="PacienteId"></span>
+    </div><div class="col-12 col-md-6">
+    <label asp-for="Data" class="form-label"></label>
+    <input type="date" id="data" name="Data" class="form-control" />
+    <span asp-validation-for="Data"></span>
+    </div>
+    <div class="col-12">
+    <label asp-for="Horario" class="form-label"></label>
     <div id="horarios" class="grade-horarios"></div>
     <input type="hidden" id="horarioEscolhido" name="Horario" />
-    <span asp-validation-for="Horario" class="erro-campo"></span>
-
-    <label asp-for="Observacoes"></label>
-    <textarea asp-for="Observacoes" rows="3"></textarea>
-    <span asp-validation-for="Observacoes" class="erro-campo"></span>
-
-    <button type="submit">Confirmar agendamento</button>
-    <a asp-action="Agendar">Voltar para a etapa 1</a>
+    <span asp-validation-for="Horario"></span>
+    </div><div class="col-12">
+    <label asp-for="Observacoes" class="form-label"></label>
+    <textarea asp-for="Observacoes" rows="3" class="form-control"></textarea>
+    <span asp-validation-for="Observacoes"></span>
+    </div></div>
+    <div class="mt-4 d-flex flex-wrap gap-2">
+      <button type="submit" class="btn btn-primary">Confirmar agendamento</button>
+      <a class="btn btn-outline-secondary" asp-action="Agendar">Voltar para a etapa 1</a>
+    </div>
 </form>
 
 @section Scripts {

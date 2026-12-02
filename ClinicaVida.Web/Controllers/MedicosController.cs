@@ -17,7 +17,9 @@ public class MedicosController : Controller
 
     public async Task<IActionResult> Index(int? especialidadeId)
     {
-        var query = _context.Medicos.AsNoTracking();
+        var query = _context.Medicos
+            .Include(m => m.Especialidade)
+            .AsNoTracking();
         if (especialidadeId is not null)
         {
             query = query.Where(medico => medico.EspecialidadeId == especialidadeId);

@@ -3,34 +3,42 @@
     ViewData["Title"] = "Histórico de consultas";
 }
 
-<h1>Histórico de consultas</h1>
-<h2>@Model.Nome</h2>
-<dl>
-    <dt>CPF</dt><dd>@Model.Cpf</dd>
-    <dt>Nascimento</dt><dd>@Model.DataNascimento.ToString("dd/MM/yyyy")</dd>
-</dl>
-
-<table>
-    <thead>
-        <tr><th>Data</th><th>Horário</th><th>Médico</th></tr>
-    </thead>
-    <tbody>
-    @if (!Model.Consultas.Any())
-    {
-        <tr><td colspan="3">Não há consultas registradas para este paciente.</td></tr>
-    }
-    else
-    {
-        @foreach (var consulta in Model.Consultas)
-        {
-            <tr>
-                <td>@consulta.Data.ToString("dd/MM/yyyy")</td>
-                <td>@consulta.Horario.ToString(@"hh\:mm")</td>
-                <td>@consulta.Medico?.Nome</td>
-            </tr>
-        }
-    }
-    </tbody>
-</table>
-
-<a asp-action="Details" asp-route-id="@Model.Id">Voltar para a ficha</a>
+<h1 class="mb-3">Histórico de consultas</h1>
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <h2 class="h5">@Model.Nome</h2>
+        <dl class="row mb-0">
+            <dt class="col-sm-3">CPF</dt><dd class="col-sm-9">@Model.Cpf</dd>
+            <dt class="col-sm-3">Nascimento</dt><dd class="col-sm-9">@Model.DataNascimento.ToString("dd/MM/yyyy")</dd>
+        </dl>
+    </div>
+</div>
+<div class="card shadow-sm mb-3">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle mb-0">
+                <thead>
+                    <tr><th>Data</th><th>Horário</th><th>Médico</th></tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Consultas.Any())
+                    {
+                        <tr><td colspan="3">Não há consultas registradas para este paciente.</td></tr>
+                    }
+                    else
+                    {
+                        @foreach (var consulta in Model.Consultas)
+                        {
+                            <tr>
+                                <td>@consulta.Data.ToString("dd/MM/yyyy")</td>
+                                <td>@consulta.Horario.ToString(@"hh\:mm")</td>
+                                <td>@consulta.Medico?.Nome</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.Id">Voltar para a ficha</a>

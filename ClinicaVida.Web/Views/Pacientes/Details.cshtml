@@ -1,13 +1,18 @@
 @model ClinicaVida.Web.Models.Paciente
 @{ ViewData["Title"] = "Ficha do paciente"; }
 
-<h1>@Model.Nome</h1>
-<dl>
-    <dt>CPF</dt><dd>@Model.Cpf</dd>
-    <dt>Nascimento</dt><dd>@Model.DataNascimento.ToString("dd/MM/yyyy")</dd>
-    <dt>Telefone</dt><dd>@Model.Telefone</dd>
-    <dt>E-mail</dt><dd>@Model.Email</dd>
-</dl>
-<a asp-action="Historico" asp-route-id="@Model.Id">Histórico de consultas</a>
-<span> | </span>
-<a asp-action="Index">Voltar</a>
+<h1 class="mb-3">@Model.Nome</h1>
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">CPF</dt><dd class="col-sm-9">@Model.Cpf</dd>
+            <dt class="col-sm-3">Nascimento</dt><dd class="col-sm-9">@Model.DataNascimento.ToString("dd/MM/yyyy")</dd>
+            <dt class="col-sm-3">Telefone</dt><dd class="col-sm-9">@Model.Telefone</dd>
+            <dt class="col-sm-3">E-mail</dt><dd class="col-sm-9">@Model.Email</dd>
+        </dl>
+    </div>
+</div>
+<div class="d-flex gap-2 flex-wrap">
+    <a class="btn btn-primary" asp-action="Historico" asp-route-id="@Model.Id">Histórico de consultas</a>
+    <a class="btn btn-outline-secondary" asp-action="Index">Voltar</a>
+</div>

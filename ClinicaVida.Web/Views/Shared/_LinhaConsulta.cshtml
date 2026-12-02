@@ -1,0 +1,8 @@
+@model ClinicaVida.Web.Models.Consulta
+
+<tr>
+    <td class="fw-semibold">@Model.Horario.ToString(@"hh\:mm")</td>
+    <td>@Model.Paciente?.Nome</td>
+    <td>@Model.Medico?.Nome</td>
+    <td><span class="badge text-bg-secondary">@Model.Medico?.Especialidade?.Nome</span></td>
+</tr>

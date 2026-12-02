@@ -3,40 +3,35 @@
     ViewData["Title"] = "Corpo clínico";
 }
 
-<h2>Corpo clínico da Clínica Vida+</h2>
+<h2 class="mb-4">Corpo clínico da Clínica Vida+</h2>
 
-@if (TempData["Erro"] is string erro)
-{
-    <div class="alert alert-danger" role="alert">@erro</div>
-}
-@if (TempData["Sucesso"] is string sucesso)
-{
-    <div class="alert alert-success" role="alert">@sucesso</div>
-}
-
-<form method="get">
-    <label for="especialidadeId">Especialidade</label>
-    <select id="especialidadeId" name="especialidadeId">
-        <option value="">Todas as especialidades</option>
-        @foreach (var especialidade in (List<Especialidade>)ViewBag.Especialidades)
-        {
-            <option value="@especialidade.Id">@especialidade.Nome</option>
-        }
-    </select>
-    <button type="submit">Filtrar</button>
+<form method="get" class="row g-3 align-items-end mb-4">
+    <div class="col-12 col-md-6">
+        <label for="especialidadeId" class="form-label">Especialidade</label>
+        <select id="especialidadeId" name="especialidadeId" class="form-select">
+            <option value="">Todas as especialidades</option>
+            @foreach (var especialidade in (List<Especialidade>)ViewBag.Especialidades)
+            {
+                <option value="@especialidade.Id">@especialidade.Nome</option>
+            }
+        </select>
+    </div>
+    <div class="col-12 col-md-auto">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+    </div>
 </form>
 
-<p>@Model.Count() médico(s) na lista.</p>
+<p class="text-muted mb-3">@Model.Count() médico(s) na lista.</p>
 
-<ul>
+<div class="row g-4">
 @foreach (var medico in Model)
 {
-    <li>
-        <a asp-action="Details" asp-route-id="@medico.Id">@medico.Nome</a>, CRM @medico.Crm
+    <div class="col-12 col-md-6 col-lg-4">
+        <partial name="_CardMedico" model="medico" />
         @if (User.IsInRole("Recepcao"))
         {
-            <span> — </span><a asp-action="Delete" asp-route-id="@medico.Id">Excluir</a>
+            <div class="mt-2"><a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@medico.Id">Excluir</a></div>
         }
-    </li>
+    </div>
 }
-</ul>
+</div>

@@ -1,0 +1,15 @@
+@model ClinicaVida.Web.Models.Medico
+
+<div class="card h-100 shadow-sm">
+    <div class="card-body d-flex flex-column">
+        <h5 class="card-title mb-1">@Model.Nome</h5>
+        <p class="card-text text-muted mb-2">CRM @Model.Crm</p>
+        <span class="badge text-bg-secondary align-self-start mb-3">
+            @Model.Especialidade?.Nome
+        </span>
+        <a class="btn btn-primary btn-sm mt-auto"
+           asp-controller="Medicos" asp-action="Details" asp-route-id="@Model.Id">
+            Ver detalhes
+        </a>
+    </div>
+</div>

@@ -4,14 +4,18 @@
     var contagem = (Dictionary<int, int>)ViewBag.MedicosPorEspecialidade;
 }
 
-<h2>Especialidades da Clínica Vida+</h2>
+<h2 class="mb-4">Especialidades da Clínica Vida+</h2>
 
-<ul>
-@foreach (var especialidade in Model)
-{
-    <li>
-        <a href="/Medicos?especialidadeId=@especialidade.Id">@especialidade.Nome</a>
-        (@contagem[especialidade.Id] médico(s))
-    </li>
-}
-</ul>
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <tbody>
+        @foreach (var especialidade in Model)
+        {
+            <tr>
+                <td><a class="link-primary fw-semibold" href="/Medicos?especialidadeId=@especialidade.Id">@especialidade.Nome</a></td>
+                <td class="text-muted">(@contagem[especialidade.Id] médico(s))</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
