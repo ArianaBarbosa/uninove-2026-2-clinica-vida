@@ -29,3 +29,25 @@ Todos os endpoints exigem autenticação; sem cookie válido, a resposta é 401.
 
 - SDK: 10.0.404 (obtido com `dotnet --list-sdks` neste ambiente de desenvolvimento)
 - Executar: `cd ClinicaVida.Web` e depois `dotnet watch run`
+
+## Publicação
+
+- **URL pública:** pendente de iniciar um Codespace na branch `feature/deploy` e
+  tornar a porta 8080 pública. Nenhuma URL está ativa neste momento.
+- **Publicar do zero:** no fork, crie um Codespace a partir de `feature/deploy`;
+  recrie o `.env` dentro do Codespace, sem adicioná-lo ao Git; execute
+  `docker compose up --build`; marque a porta 8080 como pública na aba **PORTS**
+  e registre aqui a URL HTTPS fornecida pelo GitHub.
+- **Variáveis que devem existir no `.env` recriado:** `MYSQL_ROOT_PASSWORD`,
+  `MYSQL_PASSWORD`, `CONNECTION_STRING` e `SEED_RECEPCAO_SENHA`. Os valores não
+  ficam neste README nem no repositório.
+- **Checklist de publicação:**
+  - [ ] `.env` recriado no Codespace e mantido fora do Git.
+  - [ ] `docker compose up --build` sobe `web` e `db` sem reinícios.
+  - [ ] Migrations e seed executados; tabelas clínicas, Identity e especialidades conferidas.
+  - [ ] Porta 8080 pública e URL HTTPS testada em janela anônima.
+  - [ ] Cadastro, agendamento, login, API e página amigável de erro testados pela URL pública.
+  - [ ] URL pública real registrada acima.
+
+O `.env` não está no repositório e precisa ser recriado no Codespace com valores
+locais próprios. Nunca publique esses valores.
