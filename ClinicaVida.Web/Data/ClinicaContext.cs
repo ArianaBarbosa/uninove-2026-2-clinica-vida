@@ -53,5 +53,22 @@ public class ClinicaContext : IdentityDbContext<IdentityUser>
             new Medico { Id = 2, Nome = "Dr. Paulo Nakano", Crm = "SP-118907", EspecialidadeId = 2 },
             new Medico { Id = 3, Nome = "Dra. Renata Vasques", Crm = "SP-127450", EspecialidadeId = 3 },
             new Medico { Id = 4, Nome = "Dr. Caio Bertoldi", Crm = "SP-133098", EspecialidadeId = 4 });
+
+        builder.Entity<Paciente>().HasData(
+            new Paciente { Id = 1, Nome = "Marina Oliveira", Cpf = "900.000.001-75", DataNascimento = new DateTime(1991, 4, 12), Telefone = "(11) 90000-0001", Email = "marina.oliveira@example.test" },
+            new Paciente { Id = 2, Nome = "Rafael Santos", Cpf = "900.000.002-56", DataNascimento = new DateTime(1984, 8, 23), Telefone = "(11) 90000-0002", Email = "rafael.santos@example.test" },
+            new Paciente { Id = 3, Nome = "Bianca Almeida", Cpf = "900.000.003-37", DataNascimento = new DateTime(2014, 2, 7), Telefone = "(11) 90000-0003", Email = "bianca.almeida@example.test" },
+            new Paciente { Id = 4, Nome = "Lucas Ferreira", Cpf = "900.000.004-18", DataNascimento = new DateTime(1978, 11, 5), Telefone = "(11) 90000-0004", Email = "lucas.ferreira@example.test" },
+            new Paciente { Id = 5, Nome = "Camila Costa", Cpf = "900.000.005-07", DataNascimento = new DateTime(1997, 6, 19), Telefone = "(11) 90000-0005", Email = "camila.costa@example.test" });
+
+        builder.Entity<Consulta>().HasData(
+            new Consulta { Id = 1, PacienteId = 1, MedicoId = 1, Data = new DateTime(2026, 11, 20), Horario = new TimeSpan(9, 0, 0), Observacoes = "Avaliação clínica anual" },
+            new Consulta { Id = 2, PacienteId = 2, MedicoId = 2, Data = new DateTime(2026, 11, 25), Horario = new TimeSpan(10, 30, 0), Observacoes = "Acompanhamento cardiológico" },
+            new Consulta { Id = 3, PacienteId = 3, MedicoId = 3, Data = new DateTime(2026, 11, 30), Horario = new TimeSpan(13, 0, 0), Observacoes = "Consulta pediátrica de rotina" },
+            new Consulta { Id = 4, PacienteId = 4, MedicoId = 4, Data = new DateTime(2026, 12, 2), Horario = new TimeSpan(14, 0, 0), Observacoes = "Avaliação dermatológica" },
+            new Consulta { Id = 5, PacienteId = 5, MedicoId = 1, Data = new DateTime(2026, 12, 3), Horario = new TimeSpan(9, 30, 0), Observacoes = "Primeira consulta" },
+            new Consulta { Id = 6, PacienteId = 1, MedicoId = 2, Data = new DateTime(2026, 12, 4), Horario = new TimeSpan(10, 30, 0), Observacoes = "Retorno de acompanhamento" },
+            new Consulta { Id = 7, PacienteId = 2, MedicoId = 3, Data = new DateTime(2026, 12, 7), Horario = new TimeSpan(11, 0, 0), Observacoes = "Reavaliação" },
+            new Consulta { Id = 8, PacienteId = 3, MedicoId = 4, Data = new DateTime(2026, 12, 10), Horario = new TimeSpan(15, 0, 0), Observacoes = "Retorno dermatológico" });
     }
 }

@@ -6,6 +6,7 @@ services:
       ASPNETCORE_ENVIRONMENT: Production
       ConnectionStrings__DefaultConnection: ${CONNECTION_STRING}
       SeedRecepcao__Senha: ${SEED_RECEPCAO_SENHA}
+      SeedMedico__Senha: ${SEED_MEDICO_SENHA}
     depends_on:
       db:
         condition: service_healthy

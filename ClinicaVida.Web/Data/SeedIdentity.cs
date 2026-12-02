@@ -18,23 +18,49 @@ public static class SeedIdentity
             }
         }
 
-        const string email = "recepcao@clinicavida.local";
+        await GarantirUsuarioComPerfilAsync(
+            userManager, configuration, "recepcao@clinicavida.local", "Recepcao", "SeedRecepcao:Senha");
+        await GarantirUsuarioComPerfilAsync(
+            userManager, configuration, "medico@clinicavida.local", "Medico", "SeedMedico:Senha");
+    }
 
-        if (await userManager.FindByEmailAsync(email) is null)
+    private static async Task GarantirUsuarioComPerfilAsync(
+        UserManager<IdentityUser> userManager,
+        IConfiguration configuration,
+        string email,
+        string perfil,
+        string chaveSenha)
+    {
+        var usuario = await userManager.FindByEmailAsync(email);
+        if (usuario is null)
         {
-            var senha = configuration["SeedRecepcao:Senha"]
-                ?? throw new InvalidOperationException(
-                    "Defina SeedRecepcao:Senha no user-secrets.");
+            var senha = configuration[chaveSenha];
+            if (string.IsNullOrWhiteSpace(senha))
+            {
+                throw new InvalidOperationException($"Defina {chaveSenha} no user-secrets ou no ambiente.");
+            }
 
-            var usuario = new IdentityUser
+            usuario = new IdentityUser
             {
                 UserName = email,
                 Email = email,
                 EmailConfirmed = true
             };
 
-            await userManager.CreateAsync(usuario, senha);
-            await userManager.AddToRoleAsync(usuario, "Recepcao");
+            var criacao = await userManager.CreateAsync(usuario, senha);
+            if (!criacao.Succeeded)
+            {
+                throw new InvalidOperationException("Não foi possível criar um usuário de demonstração.");
+            }
+        }
+
+        if (!await userManager.IsInRoleAsync(usuario, perfil))
+        {
+            var atribuicao = await userManager.AddToRoleAsync(usuario, perfil);
+            if (!atribuicao.Succeeded)
+            {
+                throw new InvalidOperationException("Não foi possível atribuir o perfil de demonstração.");
+            }
         }
     }
 }
