@@ -10,6 +10,15 @@ public static class ClinicaEmMemoria
         new Especialidade { Id = 4, Nome = "Ortopedia", Descricao = "Ossos, músculos e articulações" },
     };
 
+    public static List<Paciente> Pacientes { get; } = new()
+    {
+        new Paciente { Id = 1, Nome = "Ana Beatriz Rocha", Cpf = "123.456.789-09" },
+        new Paciente { Id = 2, Nome = "Carlos Eduardo Lima", Cpf = "987.654.321-00" },
+        new Paciente { Id = 3, Nome = "Mariana Tavares", Cpf = "111.222.333-44" },
+    };
+
+    public static List<Consulta> Consultas { get; } = new();
+
     public static List<Medico> Medicos { get; } = new()
     {
         new Medico { Id = 1, Nome = "Dra. Marta Lisboa", Crm = "55307", EspecialidadeId = 1 },
